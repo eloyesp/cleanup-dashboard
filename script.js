@@ -30,16 +30,16 @@ function yScale(yFmt) {
 
 function mergedChart() {
   const datasets = [];
-  DATA[0].folders.forEach((f, i) => {
+  DATA.at(-1).folders.forEach((f, i) => {
     datasets.push({
       label: f.label,
-      data: DATA.map(d => ({ x: new Date(d.timestamp).getTime(), y: d.folders[i].files })),
+      data: DATA.map(d => ({ x: new Date(d.timestamp).getTime(), y: d.folders[i]?.files })),
       borderColor: COLORS[i], backgroundColor: BG[i],
       tension: 0.3, yAxisID: 'y',
     });
     datasets.push({
       label: f.label,
-      data: DATA.map(d => ({ x: new Date(d.timestamp).getTime(), y: d.folders[i].size_bytes })),
+      data: DATA.map(d => ({ x: new Date(d.timestamp).getTime(), y: d.folders[i]?.size_bytes })),
       borderColor: COLORS[i], backgroundColor: BG[i],
       borderDash: [5, 3], tension: 0.3, yAxisID: 'y1',
     });
